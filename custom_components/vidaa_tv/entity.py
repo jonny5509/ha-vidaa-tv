@@ -54,6 +54,6 @@ class VidaaTVEntity(CoordinatorEntity[VidaaTVDataUpdateCoordinator]):
         )
 
         if mac:
-            info["connections"] = {(CONNECTION_NETWORK_MAC, mac.lower())}
+            info.connections = {(CONNECTION_NETWORK_MAC, mac.lower())}
 
         return info
