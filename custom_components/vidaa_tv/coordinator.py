@@ -76,13 +76,13 @@ class VidaaTVDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             device_entry = None
 
             if device_id:
-                device_entry = device_registry.async_get_device(
-                    identifiers={(DOMAIN, device_id)}
+                device_entry = device_registry.async_get_device_by_identifier(
+                    (DOMAIN, device_id)
                 )
 
             if not device_entry:
-                device_entry = device_registry.async_get_device(
-                    identifiers={(DOMAIN, self.entry.entry_id)}
+                device_entry = device_registry.async_get_device_by_identifier(
+                    (DOMAIN, self.entry.entry_id)
                 )
 
             if device_entry:
